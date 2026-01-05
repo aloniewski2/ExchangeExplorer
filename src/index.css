@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 188 100% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 188 80% 40%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 45%;
+    --success-foreground: 222 47% 6%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --buy: 142 76% 45%;
+    --sell: 0 72% 55%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 14%;
+    --ring: 188 100% 50%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 188 100% 50%;
+    --chart-2: 142 76% 45%;
+    --chart-3: 0 72% 55%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 270 70% 60%;
+
+    --glow-primary: 0 0 20px hsl(188 100% 50% / 0.3);
+    --glow-success: 0 0 20px hsl(142 76% 45% / 0.3);
+    --glow-destructive: 0 0 20px hsl(0 72% 55% / 0.3);
+
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-success {
+    box-shadow: var(--glow-success);
+  }
+
+  .glow-destructive {
+    box-shadow: var(--glow-destructive);
+  }
+
+  .order-book-row {
+    @apply transition-all duration-150 ease-out;
+  }
+
+  .order-book-row:hover {
+    @apply bg-secondary/50;
+  }
+
+  .price-flash-up {
+    animation: flash-up 0.3s ease-out;
+  }
+
+  .price-flash-down {
+    animation: flash-down 0.3s ease-out;
+  }
+
+  .data-cell {
+    @apply font-mono text-sm tabular-nums;
+  }
+
+  .panel {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-border flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply text-sm font-medium text-muted-foreground uppercase tracking-wider;
+  }
+
+  .panel-content {
+    @apply p-4;
+  }
+
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-online {
+    @apply bg-success animate-pulse;
+  }
+
+  .status-offline {
+    @apply bg-destructive;
+  }
+
+  .status-warning {
+    @apply bg-warning animate-pulse;
+  }
+}
+
+@layer utilities {
+  .text-buy {
+    color: hsl(var(--buy));
+  }
+
+  .text-sell {
+    color: hsl(var(--sell));
+  }
+
+  .bg-buy {
+    background-color: hsl(var(--buy));
+  }
+
+  .bg-sell {
+    background-color: hsl(var(--sell));
+  }
+
+  .bg-buy-muted {
+    background-color: hsl(var(--buy) / 0.1);
+  }
+
+  .bg-sell-muted {
+    background-color: hsl(var(--sell) / 0.1);
+  }
+}
+
+@keyframes flash-up {
+  0% {
+    background-color: hsl(var(--buy) / 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  0% {
+    background-color: hsl(var(--sell) / 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes trade-flash {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-trade-flash {
+  animation: trade-flash 0.3s ease-out;
+}
+
+/* Custom scrollbar for the exchange feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}

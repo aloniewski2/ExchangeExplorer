@@ -1,0 +1,26 @@
+project_id = "shbubdksjnfqmaoticxs"
+
+# Test-only edge functions - protected by x-test-mode header check instead of JWT
+[functions.test-seed]
+verify_jwt = false
+
+[functions.test-reset]
+verify_jwt = false
+
+[functions.test-snapshot]
+verify_jwt = false
+
+[functions.test-log-request]
+verify_jwt = false
+
+[functions.test-report]
+verify_jwt = false
+
+[functions.orders]
+verify_jwt = false
+
+[functions.positions]
+verify_jwt = false
+
+[functions.audit]
+verify_jwt = false
